@@ -126,7 +126,7 @@ const en: Dict = {
     kicker: "By the numbers",
     items: [
       { value: "Est. 2022", label: "Founded in Casablanca" },
-      { value: "Under 24 h", label: "Average response time on business days" },
+      { value: "< 24 h", label: "Average response time on business days" },
       { value: "24/7", label: "Monitoring for managed IT clients" },
       { value: "FR·EN·AR", label: "French, English & Arabic team" },
     ],
