@@ -10,15 +10,15 @@ const en: Dict = {
     projets: "Projects",
     apropos: "About",
     contact: "Contact",
-    cta: "Start a project",
+    cta: "Start your project",
     menu: "Menu",
     close: "Close",
     language: "Language",
   },
   hero: {
     hint: "Scroll to explore",
-    cta1: "Start a project",
-    cta2: "Explore expertise",
+    cta1: "Start your project",
+    cta2: "Explore our expertise",
     scenes: [
       {
         label: "Digital engineering studio · Casablanca, Morocco",
@@ -32,18 +32,18 @@ const en: Dict = {
       },
       {
         label: "Software",
-        title: "Custom web & mobile applications.",
+        title: "Custom web & mobile app development.",
         text: "Business platforms, APIs and integrations with the systems you already use.",
       },
       {
         label: "Artificial intelligence",
-        title: "AI that works in production, not just in a presentation.",
+        title: "AI integration that works in production, not just in a presentation.",
         text: "Workflow automation, assistants trained on your own data, and decision-support tools.",
       },
       {
         label: "Cloud & infrastructure",
-        title: "Cloud, networks and hardware, end to end.",
-        text: "Hosting, business networks, deployment, monitoring and support.",
+        title: "Cloud hosting & infrastructure, end to end.",
+        text: "Hosting, deployment, monitoring and support for your applications and data.",
       },
     ],
   },
@@ -115,7 +115,7 @@ const en: Dict = {
     labels: { createdAt: "Period", name: "Name", type: "Type", scope: "Scope", stack: "Stack", story: "Our approach", points: "What we deliver" },
     heroTitle: "Solutions in production, not mockups.",
     heroWords: ["Marketplaces", "E-commerce", "Online booking", "Immersive training", "Collaborative ERP", "E-learning", "HRIS"],
-    heroHint: "7 solution families - deployed in production",
+    heroHint: "7 types of solutions - deployed in production",
     technosKicker: "Technologies",
     technosTitle: "The technologies behind these builds.",
     clientsKicker: "Clients & partners",
@@ -128,7 +128,7 @@ const en: Dict = {
       { value: "Est. 2022", label: "Founded in Casablanca" },
       { value: "< 24 h", label: "Average response time on business days" },
       { value: "24/7", label: "Monitoring for managed IT clients" },
-      { value: "FR·EN·AR", label: "French, English & Arabic team" },
+      { value: "French, English & Arabic", label: "A trilingual team" },
     ],
   },
   narrative: {
@@ -149,7 +149,7 @@ const en: Dict = {
     kicker: "Get in touch",
     title: "Tell us about your project.",
     text: "An idea, a solution, a managed IT need? Let's talk - we reply within 24 business hours.",
-    button: "Start a project",
+    button: "Start your project",
   },
   staffing: {
     kicker: "IT staffing",
@@ -342,7 +342,7 @@ const en: Dict = {
       kicker: "Software development",
       title: "A solution to build?",
       text: "Describe your project: scoping and firm quote within one business day.",
-      button: "Start a project",
+      button: "Start your project",
     },
   },
   iaentreprise: {
@@ -972,9 +972,9 @@ const en: Dict = {
   },
   meta: {
     home: {
-      title: "TECHPAL – Enterprise Digital Solutions, Custom Software & AI",
+      title: "TECHPAL | Custom Software, AI & Managed IT",
       description:
-        "Enterprise digital solutions, custom software engineering, AI workflow platforms, and technology infrastructure. Built for production and business scale.",
+        "Casablanca-based IT partner: custom software, AI automation, cloud, networks and managed IT support. One team, from idea to production.",
     },
     expertise: {
       title: "Expertise: Software, AI, Cloud & Managed IT in Casablanca | TECHPAL",

@@ -122,13 +122,16 @@ export function PinnedHero({ locale, dict }: { locale: Locale; dict: Dict }) {
     return (
       <section className="relative pb-20 pt-32">
         <Container className="flex flex-col gap-24">
-          {scenes.map((s) => (
+          {scenes.map((s, i) => {
+            const Heading = i === 0 ? "h1" : "h2";
+            return (
             <div key={s.title}>
               <span className="label text-accent">{s.label}</span>
-              <h1 className="display display-xl mt-5 max-w-[16ch]">{s.title}</h1>
+              <Heading className="display display-xl mt-5 max-w-[16ch]">{s.title}</Heading>
               <p className="mt-5 max-w-[46ch] text-lg text-muted">{s.text}</p>
             </div>
-          ))}
+            );
+          })}
         </Container>
       </section>
     );
