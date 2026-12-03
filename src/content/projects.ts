@@ -109,7 +109,7 @@ export const projects: Project[] = [
     slug: "reservation",
     image: "/projets/reservation.jpg",
     titleFr: "Réservation & rendez-vous en ligne",
-    titleEn: "Online booking & appointments",
+    titleEn: "Online booking & scheduling",
     categoryFr: "Mobile + Web",
     categoryEn: "Mobile + Web",
     summaryFr:
@@ -149,7 +149,7 @@ export const projects: Project[] = [
     slug: "formation-immersive",
     image: "/projets/formation-immersive.jpg",
     titleFr: "Formation immersive - serious games",
-    titleEn: "Immersive training - serious games",
+    titleEn: "Immersive training & serious games",
     categoryFr: "Jeu sérieux · VR & PC",
     categoryEn: "Serious game · VR & PC",
     summaryFr:
@@ -269,7 +269,7 @@ export const projects: Project[] = [
     slug: "sirh",
     image: "/projets/sirh.jpg",
     titleFr: "SIRH - digitalisation RH",
-    titleEn: "HRIS - digital HR",
+    titleEn: "HRIS & digital HR",
     categoryFr: "Application web · SIRH",
     categoryEn: "Web application · HRIS",
     summaryFr:
