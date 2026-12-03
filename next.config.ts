@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.100.5"],
   // Masque le badge Next.js en bas d'écran en mode dev
   devIndicators: false,
+  // Marqueur de la mise à jour de sécurité (Next.js 16.4.2 → 16.5.0).
+  experimental: { agentUpgrade: "security" },
   // En-têtes de sécurité conservateurs (aucune fonction de l'app cassée).
   // CSP strict volontairement absent tant qu'il n'a pas été testé en préprod.
   async headers() {
