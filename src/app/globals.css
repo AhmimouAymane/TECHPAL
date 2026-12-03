@@ -704,4 +704,27 @@ html[data-intro="played"] .preloader {
   .preloader {
     display: none !important;
   }
+
+  /* Les animations d'entrée ne démarrent jamais : la version découpée reste
+     bloquée à opacité 0. On l'efface et on affiche le texte réel. */
+  [data-split-static] {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    clip: auto !important;
+    clip-path: none !important;
+    white-space: normal !important;
+  }
+
+  [data-split-anim] {
+    display: none !important;
+  }
+
+  [data-kinetic-char] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

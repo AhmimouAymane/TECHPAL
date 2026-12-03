@@ -131,13 +131,15 @@ export default async function LocaleLayout({
         <ScrollProgress />
         <ScrollToTop />
         <MagneticCursor />
-        <Preloader />
+        <Preloader locale={locale} />
         <Header locale={locale} nav={dict.nav} />
         <main id="contenu" className="relative z-10">{children}</main>
         <Footer locale={locale} dict={dict} />
         <noscript>
           <div className="fixed bottom-4 left-4 z-[110] rounded-full bg-ink px-4 py-2 text-xs text-paper">
-            {locale === "fr" ? "Activez JavaScript pour l'expérience complète." : "Enable JavaScript for the full experience."}
+            {locale === "fr"
+              ? "Tout le contenu reste accessible sans JavaScript. Certaines animations sont désactivées."
+              : "All content is available without JavaScript. Some animations are disabled."}
           </div>
         </noscript>
       </body>

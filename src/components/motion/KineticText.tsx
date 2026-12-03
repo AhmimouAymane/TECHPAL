@@ -47,6 +47,7 @@ export function KineticText({
     <As className={className} style={{ perspective: "900px" }} aria-label={text}>
       <motion.span
         aria-hidden="true"
+        data-kinetic-anim
         initial="hidden"
         variants={{ hidden: {}, show: { transition: { staggerChildren: stagger, delayChildren: delay } } }}
         className="inline"
@@ -56,7 +57,7 @@ export function KineticText({
           <Fragment key={`${word}-${wi}`}>
             <span className="inline-block overflow-hidden whitespace-nowrap pb-[0.14em] align-bottom">
               {Array.from(word).map((char, ci) => (
-                <motion.span key={ci} variants={charV} className="inline-block will-change-transform">
+                <motion.span key={ci} variants={charV} data-kinetic-char className="inline-block will-change-transform">
                   {char}
                 </motion.span>
               ))}

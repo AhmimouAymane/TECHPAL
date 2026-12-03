@@ -15,7 +15,13 @@ import { useEffect, useState } from "react";
  * - coupé pour `prefers-reduced-motion` et en mode économie de données ;
  * - durée totale volontairement courte (~1 s) pour ne pas retarder le LCP.
  */
-export function Preloader() {
+const COPY = {
+  fr: { loading: "Chargement de l'expérience…", initialising: "Initialisation" },
+  en: { loading: "Loading experience…", initialising: "Initialising" },
+} as const;
+
+export function Preloader({ locale = "fr" }: { locale?: "fr" | "en" }) {
+  const t = COPY[locale] ?? COPY.fr;
   const reduce = useReducedMotion();
   const [count, setCount] = useState(0);
   const [done, setDone] = useState(false);
@@ -81,11 +87,11 @@ export function Preloader() {
           <div className="flex w-full max-w-[900px] flex-col gap-6 px-8">
             <div className="flex items-end justify-between">
               <span className="label text-paper/60">TECHPAL</span>
-              <span className="font-mono text-sm text-paper/60">Chargement de l&apos;expérience…</span>
+              <span className="font-mono text-sm text-paper/60">{t.loading}</span>
             </div>
             <div className="flex items-end justify-between">
               <span className="display display-md">{String(count).padStart(3, "0")}%</span>
-              <span className="label text-paper/60">Initialisation</span>
+              <span className="label text-paper/60">{t.initialising}</span>
             </div>
             <div className="h-px w-full bg-paper/20">
               <motion.div

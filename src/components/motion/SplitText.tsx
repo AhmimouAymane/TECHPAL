@@ -40,9 +40,12 @@ export function SplitText({
 
   return (
     <As className={className}>
-      <span className="sr-only">{text}</span>
+      <span className="sr-only" data-split-static>
+        {text}
+      </span>
       <motion.span
         aria-hidden
+        data-split-anim
         initial="hidden"
         whileInView="show"
         viewport={{ once, amount }}
