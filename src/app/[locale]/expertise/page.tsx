@@ -8,7 +8,7 @@ import { NeuralHero } from "@/components/ia/NeuralHero";
 import fr from "@/content/fr";
 import en from "@/content/en";
 import { site } from "@/content/site";
-import { isLocale, locales } from "@/lib/i18n";
+import { isLocale, locales, localePath } from "@/lib/i18n";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -73,7 +73,7 @@ export default async function ExpertisePage({ params }: { params: Promise<{ loca
       <section id="pratiques" className="scroll-mt-24 border-t border-line py-20 md:py-28">
         <Container className="grid gap-6 md:grid-cols-2">
           {dict.services.items.map((item, i) => {
-            const href = "href" in item && item.href ? `/${locale}${item.href}` : null;
+            const href = "href" in item && item.href ? localePath(locale, item.href) : null;
             return (
               <Reveal key={item.n} delay={i * 0.04}>
                 <article className="flex h-full flex-col rounded-[var(--radius-site)] border border-line bg-card p-8 transition-colors hover:border-ink/30 md:p-10">

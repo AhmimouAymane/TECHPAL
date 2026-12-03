@@ -10,7 +10,7 @@ import { NeuralHero } from "@/components/ia/NeuralHero";
 import { ChatViz, ChartViz, PipelineViz } from "@/components/ia/AiUseCases";
 import fr from "@/content/fr";
 import en from "@/content/en";
-import { isLocale, locales } from "@/lib/i18n";
+import { isLocale, locales, localePath } from "@/lib/i18n";
 
 const stackBg = ["#e6f4ea", "#e3f0fd", "#f3e8f8", "#ffffff", "#fdf1de", "#ffffff", "#fff7e0", "#eef2ff"];
 
@@ -56,7 +56,7 @@ export default async function IaPage({ params }: { params: Promise<{ locale: str
         ctaLabel={p.cta}
         ctaHref={`/${locale}/contact`}
         secondaryLabel={p.casesKicker + " ↓"}
-        secondaryHref={`/${locale}/ia#cases`}
+        secondaryHref={localePath(locale, `/ia#cases`)}
       />
 
       {/* Trois domaines - tableau éditorial */}

@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Lenis from "lenis";
 import type { Dict } from "@/content/fr";
 import { routes } from "@/content/site";
-import { type Locale, locales, publicLocales, withLocale } from "@/lib/i18n";
+import { type Locale, localePath, locales, publicLocales, withLocale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { GradientButton } from "../motion/GradientButton";
 
@@ -49,15 +49,15 @@ export function Header({ locale, nav }: { locale: Locale; nav: Dict["nav"] }) {
   }, [open]);
 
   const links = routes.map((r) => ({
-    href: `/${locale}/${r.path}`,
+    href: localePath(locale, r.path),
     label: nav[r.key],
-    path: `/${locale}/${r.path}`,
+    path: localePath(locale, r.path),
   }));
 
   const isActive = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
 
   const DARK_HERO_PATHS = ["ia", "projets", "expertise", "staffing", "a-propos", "contact", "produits"];
-  const onDark = DARK_HERO_PATHS.some((p) => pathname === `/${locale}/${p}`) && !scrolled && !open;
+  const onDark = DARK_HERO_PATHS.some((p) => pathname === localePath(locale, p)) && !scrolled && !open;
 
   return (
     <>

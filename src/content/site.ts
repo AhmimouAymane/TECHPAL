@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/i18n";
+import { type Locale, localePath, routeSegment } from "@/lib/i18n";
 
 export const site = {
   name: "TECHPAL",
@@ -102,13 +102,13 @@ export const routes: { key: NavKey; path: string }[] = [
 ];
 
 export function href(locale: Locale, path = ""): string {
-  return path ? `/${locale}/${path}` : `/${locale}`;
+  return localePath(locale, path);
 }
 
 /** Sequence of pages for the "[ next page ]" flow. */
 export function nextPage(locale: Locale, currentPath: string): { label: string; href: string } {
   const order = ["", "expertise", "ia", "projets", "produits", "staffing", "a-propos", "contact"];
-  const clean = currentPath.split("/")[2] ?? "";
+  const clean = routeSegment(currentPath);
   const base = order.includes(clean) ? clean : "";
   const idx = order.indexOf(base);
   const next = order[(idx + 1) % order.length];

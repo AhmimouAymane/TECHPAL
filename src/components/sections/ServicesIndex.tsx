@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Dict } from "@/content/fr";
-import type { Locale } from "@/lib/i18n";
+import { type Locale, localePath } from "@/lib/i18n";
 import { Reveal } from "../motion/Reveal";
 import { SplitText } from "../motion/SplitText";
 import { TiltCard } from "../motion/TiltCard";
@@ -19,7 +19,7 @@ export function ServicesIndex({ locale, dict }: { locale: Locale; dict: Dict }) 
             <SectionLabel>{t.kicker}</SectionLabel>
             <SplitText as="h2" text={t.title} className="display display-md mt-6 max-w-[20ch]" />
             <p className="mt-6 max-w-[46ch] leading-relaxed text-muted">{t.intro}</p>
-            <Link href={`/${locale}/a-propos`} className="link-line mt-8 inline-flex items-center gap-2 text-sm font-medium">
+            <Link href={localePath(locale, `/a-propos`)} className="link-line mt-8 inline-flex items-center gap-2 text-sm font-medium">
               {t.link} <span aria-hidden>→</span>
             </Link>
           </div>

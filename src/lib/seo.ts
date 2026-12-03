@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
-import { hideFr, type Locale } from "@/lib/i18n";
+import { hideFr, localePath, type Locale } from "@/lib/i18n";
 
 export interface PageSeoOptions {
   locale: Locale;
@@ -22,9 +22,9 @@ export function constructMetadata({
   noindex = false,
 }: PageSeoOptions): Metadata {
   const cleanPath = path ? (path.startsWith("/") ? path : `/${path}`) : "";
-  const canonicalUrl = `${site.url}/${locale}${cleanPath}`;
-  const frUrl = `${site.url}/fr${cleanPath}`;
-  const enUrl = `${site.url}/en${cleanPath}`;
+  const canonicalUrl = `${site.url}${localePath(locale, cleanPath)}`;
+  const frUrl = `${site.url}${localePath("fr", cleanPath)}`;
+  const enUrl = `${site.url}${localePath("en", cleanPath)}`;
 
   return {
     title,

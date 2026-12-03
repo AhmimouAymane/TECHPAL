@@ -7,7 +7,7 @@ import { NeuralHero } from "@/components/ia/NeuralHero";
 import fr from "@/content/fr";
 import en from "@/content/en";
 import { site } from "@/content/site";
-import { isLocale, locales } from "@/lib/i18n";
+import { isLocale, locales, localePath } from "@/lib/i18n";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -41,7 +41,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: locale === "fr" ? "Accueil" : "Home", item: `${site.url}/${locale}` },
-          { "@type": "ListItem", position: 2, name: locale === "fr" ? "À propos" : "About", item: `${site.url}/${locale}/a-propos` },
+          { "@type": "ListItem", position: 2, name: locale === "fr" ? "À propos" : "About", item: `${site.url}${localePath(locale, `/a-propos`)}` },
         ],
       },
       ...a.members.map((m) => ({
@@ -66,7 +66,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         ctaLabel={dict.cta.button}
         ctaHref={`/${locale}/contact`}
         secondaryLabel={`${a.anchor} ↓`}
-        secondaryHref={`/${locale}/a-propos#valeurs`}
+        secondaryHref={localePath(locale, `/a-propos#valeurs`)}
       />
 
       <section id="valeurs" className="scroll-mt-24 border-t border-line py-20 md:py-28">

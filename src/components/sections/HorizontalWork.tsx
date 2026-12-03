@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, ViewTransition } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import type { Dict } from "@/content/fr";
 import { projects } from "@/content/projects";
-import type { Locale } from "@/lib/i18n";
+import { type Locale, localePath } from "@/lib/i18n";
 import { useMediaQuerySafe } from "@/lib/use-media-query";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion";
 import { SplitText } from "../motion/SplitText";
@@ -69,7 +69,7 @@ export function HorizontalWork({ locale, dict }: { locale: Locale; dict: Dict })
               <SectionLabel>{t.kicker}</SectionLabel>
               <SplitText as="h2" text={t.title} className="display display-md mt-6 max-w-[24ch]" />
             </div>
-            <Link href={`/${locale}/projets`} className="link-line inline-flex items-center gap-2 text-sm font-medium">
+            <Link href={localePath(locale, `/projets`)} className="link-line inline-flex items-center gap-2 text-sm font-medium">
               {t.viewAll} <span aria-hidden>→</span>
             </Link>
           </div>
@@ -85,7 +85,7 @@ export function HorizontalWork({ locale, dict }: { locale: Locale; dict: Dict })
               <li key={p.slug} className={`w-[78vw] shrink-0 md:w-[44vw] md:max-w-[640px] ${i % 2 === 1 ? "md:translate-y-10" : ""}`}>
                 <TiltCard max={4}>
                   <Link
-                    href={`/${locale}/projets/${p.slug}`}
+                    href={localePath(locale, `/projets/${p.slug}`)}
                     transitionTypes={["nav-forward"]}
                     data-cursor-label={cursorLabel}
                     className="group block"

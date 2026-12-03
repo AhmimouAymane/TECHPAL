@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useMemo, useState, ViewTransition } from "react";
 import type { Dict } from "@/content/fr";
 import { projects } from "@/content/projects";
-import type { Locale } from "@/lib/i18n";
+import { type Locale, localePath } from "@/lib/i18n";
 import { useMediaQuerySafe } from "@/lib/use-media-query";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion";
 import { Reveal } from "../motion/Reveal";
@@ -90,7 +90,7 @@ function BentoGrid({ locale, dict, hideHeading }: { locale: Locale; dict: Dict; 
               >
                 <TiltCard max={3} className="h-full">
                   <Link
-                    href={`/${locale}/projets/${p.slug}`}
+                    href={localePath(locale, `/projets/${p.slug}`)}
                     transitionTypes={["nav-forward"]}
                     data-cursor-label={cursorLabel}
                     className="group flex h-full flex-col"

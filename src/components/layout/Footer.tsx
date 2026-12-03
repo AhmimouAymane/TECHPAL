@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import type { Dict } from "@/content/fr";
 import { routes, site, socials } from "@/content/site";
-import type { Locale } from "@/lib/i18n";
+import { type Locale, localePath, routeSegment } from "@/lib/i18n";
 import { Container } from "../ui/Container";
 import { GradientButton } from "../motion/GradientButton";
 import { SplitText } from "../motion/SplitText";
@@ -18,7 +18,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
     { path: "", label: locale === "fr" ? "Accueil" : "Home" },
     ...routes.map((r) => ({ path: r.path, label: dict.nav[r.key] })),
   ];
-  const clean = pathname.split("/")[2] ?? "";
+  const clean = routeSegment(pathname);
   const idx = order.findIndex((o) => o.path === clean);
   const next = order[(Math.max(idx, 0) + 1) % order.length];
 
@@ -53,7 +53,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
                 {order.map((o, i) => (
                   <li key={o.path} className="flex items-baseline gap-2">
                     <span className="font-mono text-[11px] text-paper/35">[{String(i + 1).padStart(2, "0")}]</span>
-                    <Link href={o.path ? `/${locale}/${o.path}` : `/${locale}`} className="link-line text-sm text-paper/80 hover:text-paper">
+                    <Link href={localePath(locale, o.path)} className="link-line text-sm text-paper/80 hover:text-paper">
                       {o.label}
                     </Link>
                   </li>
@@ -105,7 +105,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
               {dict.footer.privacy}
             </Link>
           </div>
-          <Link href={next.path ? `/${locale}/${next.path}` : `/${locale}`} className="group flex items-center gap-3 text-xs text-paper/60 hover:text-paper">
+          <Link href={localePath(locale, next.path)} className="group flex items-center gap-3 text-xs text-paper/60 hover:text-paper">
             <span className="label">[ {dict.footer.next} ]</span>
             <span className="display display-md leading-none">{next.label}</span>
             <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>

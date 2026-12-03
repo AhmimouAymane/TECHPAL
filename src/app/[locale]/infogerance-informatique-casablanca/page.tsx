@@ -8,7 +8,7 @@ import { NeuralHero } from "@/components/ia/NeuralHero";
 import { site } from "@/content/site";
 import fr from "@/content/fr";
 import en from "@/content/en";
-import { isLocale, locales } from "@/lib/i18n";
+import { isLocale, locales, localePath } from "@/lib/i18n";
 import { constructMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -181,7 +181,7 @@ export default async function InfogerancePage({ params }: { params: Promise<{ lo
             {s.cross.map((c, i) => (
               <Reveal key={c.title} delay={i * 0.06}>
                 <Link
-                  href={`/${locale}${c.href}`}
+                  href={localePath(locale, c.href)}
                   className="group flex h-full flex-col rounded-[var(--radius-site)] border border-line bg-card p-8 transition-colors hover:border-ink/40"
                 >
                   <h3 className="display display-sm">{c.title}</h3>

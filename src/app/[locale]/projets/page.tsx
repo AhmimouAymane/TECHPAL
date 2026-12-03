@@ -10,7 +10,7 @@ import { WorkIndex } from "@/components/sections/WorkIndex";
 import fr from "@/content/fr";
 import en from "@/content/en";
 import { clients, projectTech } from "@/content/site";
-import { isLocale, locales } from "@/lib/i18n";
+import { isLocale, locales, localePath } from "@/lib/i18n";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -47,7 +47,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
         ctaLabel={dict.cta.button}
         ctaHref={`/${locale}/contact`}
         secondaryLabel={w.technosKicker + " ↓"}
-        secondaryHref={`/${locale}/projets#technos`}
+        secondaryHref={localePath(locale, `/projets#technos`)}
       />
 
       <WorkIndex locale={locale} dict={dict} hideHeading />

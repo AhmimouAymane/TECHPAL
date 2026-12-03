@@ -10,7 +10,7 @@ import fr from "@/content/fr";
 import en from "@/content/en";
 import { getProject, projects } from "@/content/projects";
 import { site } from "@/content/site";
-import { isLocale, locales } from "@/lib/i18n";
+import { isLocale, locales, localePath } from "@/lib/i18n";
 
 export function generateStaticParams() {
   return locales.flatMap((locale) => projects.map((p) => ({ locale, slug: p.slug })));
@@ -67,8 +67,8 @@ export default async function ProjectPage({
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: locale === "fr" ? "Accueil" : "Home", item: `${site.url}/${locale}` },
-      { "@type": "ListItem", position: 2, name: locale === "fr" ? "Réalisations" : "Work", item: `${site.url}/${locale}/projets` },
-      { "@type": "ListItem", position: 3, name: title, item: `${site.url}/${locale}/projets/${slug}` },
+      { "@type": "ListItem", position: 2, name: locale === "fr" ? "Réalisations" : "Work", item: `${site.url}${localePath(locale, `/projets`)}` },
+      { "@type": "ListItem", position: 3, name: title, item: `${site.url}${localePath(locale, `/projets/${slug}`)}` },
     ],
   };
 
@@ -78,7 +78,7 @@ export default async function ProjectPage({
       <section className="relative overflow-hidden pb-10 pt-36 md:pt-52">
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-10 h-[380px] w-[380px] rounded-full bg-brand/10 blur-[140px]" />
         <Container className="relative">
-          <Link href={`/${locale}/projets`} className="link-line inline-flex items-center gap-2 text-sm text-muted">
+          <Link href={localePath(locale, `/projets`)} className="link-line inline-flex items-center gap-2 text-sm text-muted">
             <span aria-hidden>←</span> {dict.work.kicker}
           </Link>
           <SectionLabel className="mt-10">{category}</SectionLabel>
@@ -156,7 +156,7 @@ export default async function ProjectPage({
             <GradientButton href={`/${locale}/contact`} variant="solid" transitionTypes={["nav-forward"]}>
               {dict.cta.button}
             </GradientButton>
-            <GradientButton href={`/${locale}/projets`} variant="outline" transitionTypes={["nav-back"]}>
+            <GradientButton href={localePath(locale, `/projets`)} variant="outline" transitionTypes={["nav-back"]}>
               {dict.work.viewAll}
             </GradientButton>
           </div>

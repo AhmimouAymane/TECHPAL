@@ -6,7 +6,7 @@ import { GradientButton } from "@/components/motion/GradientButton";
 import { NeuralHero } from "@/components/ia/NeuralHero";
 import fr from "@/content/fr";
 import en from "@/content/en";
-import { isLocale, locales } from "@/lib/i18n";
+import { isLocale, locales, localePath } from "@/lib/i18n";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -44,7 +44,7 @@ export default async function ProduitsPage({ params }: { params: Promise<{ local
         ctaLabel={p.cta}
         ctaHref={`/${locale}/contact`}
         secondaryLabel={`${p.anchor} ↓`}
-        secondaryHref={`/${locale}/produits#ordinateurs`}
+        secondaryHref={localePath(locale, `/produits#ordinateurs`)}
       />
 
       {/* Une famille de produits par section, séparées */}

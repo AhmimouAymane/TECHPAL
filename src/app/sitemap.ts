@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
+import { localePath } from "@/lib/i18n";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Focus Google strictly on the 3 essential core pages in English
@@ -10,8 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const pages: MetadataRoute.Sitemap = essentialPaths.map((p) => {
-    const clean = p ? `/${p}` : "";
-    const url = `${site.url}/en${clean}`;
+    const url = `${site.url}${localePath("en", p)}`;
     return {
       url,
       lastModified: new Date(),

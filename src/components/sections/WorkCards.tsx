@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import type { Dict } from "@/content/fr";
 import { projects } from "@/content/projects";
-import type { Locale } from "@/lib/i18n";
+import { type Locale, localePath } from "@/lib/i18n";
 import { Reveal } from "../motion/Reveal";
 import { SplitText } from "../motion/SplitText";
 import { TiltCard } from "../motion/TiltCard";
@@ -35,7 +35,7 @@ export function WorkCards({
             </div>
           )}
           {!standalone && (
-            <Link href={`/${locale}/projets`} className="link-line inline-flex items-center gap-2 text-sm font-medium">
+            <Link href={localePath(locale, `/projets`)} className="link-line inline-flex items-center gap-2 text-sm font-medium">
               {t.viewAll} <span aria-hidden>→</span>
             </Link>
           )}
@@ -50,7 +50,7 @@ export function WorkCards({
               <Reveal as="li" key={p.slug} delay={i * 0.05}>
                 <TiltCard max={3}>
                   <Link
-                    href={`/${locale}/projets/${p.slug}`}
+                    href={localePath(locale, `/projets/${p.slug}`)}
                     transitionTypes={["nav-forward"]}
                     data-cursor-label={cursorLabel}
                     className="group block"

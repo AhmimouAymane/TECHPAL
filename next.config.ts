@@ -1,4 +1,8 @@
 import type { NextConfig } from "next";
+import { enSlugs } from "./src/lib/i18n";
+
+// Anciennes URLs EN en français (/en/projets…) -> slugs anglais (/en/projects…).
+const slugPairs = Object.entries(enSlugs);
 
 const nextConfig: NextConfig = {
   // Accès au serveur de dev depuis le réseau local (téléphone, autre PC)
@@ -39,17 +43,33 @@ const nextConfig: NextConfig = {
     return [
       { source: "/", destination: "/en", permanent: true },
       { source: "/fr", destination: "/en", permanent: true },
+      // Avant la règle générique /fr/:path* pour éviter une double redirection.
+      ...slugPairs.flatMap(([fr, en]) => [
+        { source: `/en/${fr}`, destination: `/en/${en}`, permanent: true },
+        { source: `/en/${fr}/:path*`, destination: `/en/${en}/:path*`, permanent: true },
+        { source: `/fr/${fr}`, destination: `/en/${en}`, permanent: true },
+        { source: `/fr/${fr}/:path*`, destination: `/en/${en}/:path*`, permanent: true },
+      ]),
       { source: "/fr/:path*", destination: "/en/:path*", permanent: true },
       { source: "/expertise", destination: "/en/expertise", permanent: true },
-      { source: "/ia", destination: "/en/ia", permanent: true },
-      { source: "/produits", destination: "/en/produits", permanent: true },
+      { source: "/ia", destination: "/en/ai", permanent: true },
+      { source: "/produits", destination: "/en/hardware", permanent: true },
       { source: "/staffing", destination: "/en/staffing", permanent: true },
-      { source: "/projets", destination: "/en/projets", permanent: true },
-      { source: "/a-propos", destination: "/en/a-propos", permanent: true },
+      { source: "/projets", destination: "/en/projects", permanent: true },
+      { source: "/a-propos", destination: "/en/about", permanent: true },
       { source: "/contact", destination: "/en/contact", permanent: true },
       { source: "/mentions-legales", destination: "/en/mentions-legales", permanent: true },
       { source: "/confidentialite", destination: "/en/confidentialite", permanent: true },
     ];
+  },
+  async rewrites() {
+    // /en/projects est servi par le dossier app/[locale]/projets (URL inchangée).
+    return {
+      beforeFiles: slugPairs.flatMap(([fr, en]) => [
+        { source: `/en/${en}`, destination: `/en/${fr}` },
+        { source: `/en/${en}/:path*`, destination: `/en/${fr}/:path*` },
+      ]),
+    };
   },
 };
 
