@@ -61,8 +61,8 @@ export const clients: { name: string; logo?: string; href: string }[] = [
   { name: "Mediazest", logo: "/partners/mediazest.png", href: "https://www.mediazest.com/" },
   { name: "M-Automotiv", logo: "/partners/mautomotiv.png", href: "https://m-automotiv.ma/" },
   { name: "Sketch Design", logo: "/partners/sketch.png", href: "https://sketch-design.ma/" },
-  { name: "Corail l'Océan", logo: "/partners/corail.png", href: "https://www.coraillocean.com/fr/" },
-  { name: "Un Amour de Tapis", logo: "/partners/tapis.png", href: "https://www.unamourdetapis.ma/" },
+  { name: "PLG Life Sciences", logo: "/partners/plg.png", href: "https://plglifesciences.com/" },
+  { name: "Klaim", logo: "/partners/klaim.png", href: "https://www.klaim.ai/" },
   { name: "Clovi", href: "https://www.clovi.ma/" },
   { name: "Afri-Factory", logo: "/partners/afrifactory.svg", href: "https://www.afri-factory.com/" },
 ];
