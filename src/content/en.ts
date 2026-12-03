@@ -58,7 +58,7 @@ const en: Dict = {
     kicker: "What we do",
     title: "From idea to production.",
     intro:
-      "We design, build and operate digital solutions for SMEs and enterprises in Morocco and abroad, from first launch to a complete business platform.",
+      "We design, build and operate digital solutions for SMEs and enterprises in Morocco and abroad, from your first website to a complete business platform.",
     heroWords: ["Software engineering", "Artificial intelligence", "Cloud & infrastructure", "Network & hardware", "Support & managed IT", "Digital transformation"],
     heroHint: "6 practices, one team - from strategy to support",
     anchor: "The six practices",
@@ -125,8 +125,8 @@ const en: Dict = {
   stats: {
     kicker: "By the numbers",
     items: [
-      { value: "Est. 2022", label: "Founded in Casablanca" },
-      { value: "< 24 h", label: "Average response time on business days" },
+      { value: "2022", label: "Founded in Casablanca in 2022" },
+      { value: "Under 24 h", label: "Average response time on business days" },
       { value: "24/7", label: "Monitoring for managed IT clients" },
       { value: "French, English & Arabic", label: "A trilingual team" },
     ],
