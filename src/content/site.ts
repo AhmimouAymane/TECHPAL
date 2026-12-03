@@ -47,6 +47,7 @@ export const clients: { name: string; logo?: string; href: string }[] = [
   { name: "CBA", logo: "/partners/cba.png", href: "https://cba.ma/" },
   { name: "TotalEnergies", logo: "/partners/totalenergies.png", href: "https://totalenergies.com/" },
   { name: "SMC", logo: "/partners/smc.png", href: "https://www.smcworld.com/" },
+  { name: "Klaim", logo: "/partners/klaim.png", href: "https://www.klaim.ai/" },
   { name: "IBS Group", logo: "/partners/ibs.png", href: "https://www.groupeibs.com/fr/" },
   { name: "FDM Clean", logo: "/partners/fdmclean.png", href: "https://www.fdmclean.ma/" },
   { name: "Canpack", logo: "/partners/canpack.png", href: "https://www.canpack.com/" },
@@ -61,7 +62,6 @@ export const clients: { name: string; logo?: string; href: string }[] = [
   { name: "Joe & The Juice", logo: "/partners/joejuice.png", href: "https://www.joejuice.com/" },
   { name: "Naviroc", logo: "/partners/naviro.png", href: "https://naviroc.net/" },
   { name: "PLG Life Sciences", logo: "/partners/plg.png", href: "https://plglifesciences.com/" },
-  { name: "Klaim", logo: "/partners/klaim.png", href: "https://www.klaim.ai/" },
   { name: "Clovi", href: "https://www.clovi.ma/" },
   { name: "Afri-Factory", logo: "/partners/afrifactory.svg", href: "https://www.afri-factory.com/" },
 ];
